@@ -27,11 +27,12 @@ EMAIL_USE_TLS  = True
 # See https://docs.djangoproject.com/en/2.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '53i6z-il((+o#6==7k^!wjbt_ehl$pxtwagh07a$be3yo=&0ew'
-
+# Read from the environment so the key never lives in git.
+# A random key is generated for local development if none is set.
+from django.core.management.utils import get_random_secret_key
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or get_random_secret_key()
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 ALLOWED_HOSTS = []
 
 
